@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JS Reactive Stream &amp; Backpressure Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Reactive Stream &amp; Backpressure Engine</h1>
+      <p class="subtitle">Custom ES6+ Observables • Bounded Ring Buffer • Rolling Z-Score Drift • HTML5 Canvas</p>
+    </div>
+    <div class="controls">
+      <button id="btn-toggle" class="btn btn-primary">Pause Stream</button>
+      <button id="btn-burst" class="btn btn-warning">Inject 50-Event Burst</button>
+      <button id="btn-spike" class="btn btn-danger">Inject Drift Spike</button>
+      <button id="btn-export" class="btn btn-ghost">Export JSON</button>
+    </div>
+  </header>
+
+  <section class="metrics">
+    <div class="metric-card">
+      <span>Events / sec (Ingested)</span>
+      <strong id="m-rate">0</strong>
+    </div>
+    <div class="metric-card">
+      <span>Ring Buffer Load</span>
+      <strong id="m-buf">0 / 64</strong>
+    </div>
+    <div class="metric-card">
+      <span>Dropped (Backpressure)</span>
+      <strong id="m-dropped" class="warn">0</strong>
+    </div>
+    <div class="metric-card">
+      <span>Z-Score Anomalies (|z| ≥ 2.2)</span>
+      <strong id="m-anomalies" class="crit">0</strong>
+    </div>
+  </section>
+
+  <main class="grid">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Live Telemetry Waveform &amp; Rolling Mean</h2>
+        <span id="stream-state" class="pill ok">STREAMING</span>
+      </div>
+      <canvas id="scope-canvas" width="760" height="280"></canvas>
+
+      <div class="panel-head mt">
+        <h2>Ring Buffer Slots (FIFO Eviction Visualizer)</h2>
+        <span class="muted">Capacity: 64 samples</span>
+      </div>
+      <div id="ring-grid" class="ring-grid"></div>
+    </section>
+
+    <aside class="panel">
+      <h2>Anomaly &amp; Operator Event Log</h2>
+      <div id="event-log" class="event-log"></div>
+    </aside>
+  </main>
+
+  <script src="engine.js"></script>
+</body>
+</html>
